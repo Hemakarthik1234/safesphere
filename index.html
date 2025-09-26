@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Suraksha Shiksha — Login & Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="sidebar-logo">
+                <img src="https://enfoldindia.org/wp-content/uploads/2024/02/bal-suraksha-logo-180x180-1.png" alt="Bal Suraksha Logo">
+            </div>
+            
+            <h2 style="color: var(--primary); margin-bottom: 15px; font-size: 18px;">Suraksha Shiksha</h2>
+            <p style="color: var(--muted); margin-bottom: 20px; font-size: 13px;">Disaster Education & Preparedness Platform</p>
+
+            <!-- Tab Navigation -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchTab('login')"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button class="auth-tab" onclick="switchTab('register')"><i class="fas fa-user-plus"></i> Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form active">
+                <h3 style="font-size: 16px; margin-bottom: 8px;">Welcome Back!</h3>
+                <p class="muted" style="font-size: 13px; margin-bottom: 15px;">Enter your credentials to access the learning modules.</p>
+                
+                <form onsubmit="event.preventDefault(); loginUser()">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Log In
+                    </button>
+                    <div id="loginMessage" class="form-message" style="display:none;"></div>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form">
+                <h3 style="font-size: 16px; margin-bottom: 8px;">Create Account</h3>
+                <p class="muted" style="font-size: 13px; margin-bottom: 15px;">Join us to track your progress and access all features.</p>
+                
+                <form onsubmit="event.preventDefault(); registerUser()">
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" required pattern=".{4,}" title="Minimum 4 characters." maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" required pattern=".{6,}" title="Minimum 6 characters." maxlength="30">
+                    </div>
+                    <div class="form-group">
+                        <label for="regRole">Role</label>
+                        <select id="regRole" required>
+                            <option value="Student">Student</option>
+                            <option value="Teacher">Teacher (Admin)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-full">
+                        Create Account
+                    </button>
+                    <div id="registerMessage" class="form-message" style="display:none;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-wrap" id="toasts"></div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

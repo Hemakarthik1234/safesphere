@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced SOS Siren Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #ff4444;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .test-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .test-btn {
+            padding: 15px 20px;
+            border: 2px solid #ff6b6b;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            color: #ff6b6b;
+        }
+        
+        .test-btn:hover {
+            background: #ff6b6b;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+        
+        .control-btn {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .start-btn {
+            background: #ff4444;
+            color: white;
+        }
+        
+        .stop-btn {
+            background: #666;
+            color: white;
+        }
+        
+        .status {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .status.active {
+            background: #ffe6e6;
+            color: #cc0000;
+            border: 2px solid #ff4444;
+        }
+        
+        .status.inactive {
+            background: #e6f7e6;
+            color: #006600;
+            border: 2px solid #44cc44;
+        }
+        
+        .toast-wrap {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .toast {
+            background: #333;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🚨 Enhanced SOS Siren Test 🚨</h1>
+        
+        <div class="status inactive" id="status">
+            Siren Status: INACTIVE
+        </div>
+        
+        <h3>Test Individual Siren Patterns:</h3>
+        <div class="test-buttons">
+            <button class="test-btn" onclick="testSirenPattern('emergency')">
+                🚨 Emergency Siren
+            </button>
+            <button class="test-btn" onclick="testSirenPattern('police')">
+                👮 Police Siren
+            </button>
+            <button class="test-btn" onclick="testSirenPattern('ambulance')">
+                🚑 Ambulance Siren
+            </button>
+            <button class="test-btn" onclick="testSirenPattern('fire')">
+                🚒 Fire Alarm
+            </button>
+        </div>
+        
+        <h3>Manual Controls:</h3>
+        <div style="text-align: center;">
+            <button class="control-btn start-btn" onclick="activateEnhancedSiren('emergency')">
+                Start Emergency Siren
+            </button>
+            <button class="control-btn stop-btn" onclick="deactivateEnhancedSiren()">
+                Stop Siren
+            </button>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #f0f8ff; border-radius: 8px;">
+            <h4>Features Tested:</h4>
+            <ul>
+                <li>✅ Multiple siren sound patterns (Emergency, Police, Ambulance, Fire)</li>
+                <li>✅ Web Audio API with frequency modulation</li>
+                <li>✅ Visual effects (screen flashing)</li>
+                <li>✅ Mobile vibration patterns</li>
+                <li>✅ HTML5 audio fallback</li>
+                <li>✅ Toast notifications</li>
+                <li>✅ Activity logging</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px; border: 1px solid #ffeaa7;">
+            <strong>Note:</strong> Some browsers may require user interaction before playing audio. 
+            Click any test button to enable audio permissions.
+        </div>
+    </div>
+    
+    <div class="toast-wrap" id="toasts"></div>
+    
+    <!-- Include the shared JavaScript with siren functions -->
+    <script src="shared.js"></script>
+    
+    <script>
+        // Update status display
+        function updateStatus() {
+            const statusEl = document.getElementById('status');
+            if (sirenState && sirenState.isActive) {
+                statusEl.textContent = `Siren Status: ACTIVE (${sirenState.pattern.toUpperCase()})`;
+                statusEl.className = 'status active';
+            } else {
+                statusEl.textContent = 'Siren Status: INACTIVE';
+                statusEl.className = 'status inactive';
+            }
+        }
+        
+        // Check status every 500ms
+        setInterval(updateStatus, 500);
+        
+        // Initialize app state for testing
+        window.appState = {
+            activityLog: [],
+            isLoggedIn: true,
+            currentUser: { username: 'test', role: 'tester' }
+        };
+        
+        console.log('Enhanced SOS Siren Test Page Loaded');
+        console.log('Available functions:', {
+            activateEnhancedSiren: typeof activateEnhancedSiren,
+            deactivateEnhancedSiren: typeof deactivateEnhancedSiren,
+            changeSirenPattern: typeof changeSirenPattern,
+            testSirenPattern: typeof testSirenPattern
+        });
+    </script>
+</body>
+</html>
